@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import wImg from '../assets/scraped/w-01-Yule-Log-Chocolatea.jpg';
 import regentImg from '../assets/scraped/regent-01-The-Velvet-Grove.jpg';
@@ -100,12 +100,6 @@ const SHOPS: Shop[] = [
 const FILTERS = ['全部', '酒店', '特色店'] as const;
 type Filter = typeof FILTERS[number];
 
-const VOTE_API = 'https://abacus.jasoncameron.dev';
-const VOTE_NS = 'connieip-christmas-cake-2026';
-const VOTE_STORAGE_KEY = 'cc2026-my-votes';
-
-const cakeVoteKey = (shopId: string, index: number) => `${shopId}-${index + 1}`;
-
 export default function App() {
   const [filter, setFilter] = useState<Filter>('全部');
   const visibleShops = useMemo(() => filter === '全部' ? SHOPS : SHOPS.filter((s) => s.cat === filter), [filter]);
@@ -113,74 +107,12 @@ export default function App() {
   const ninaCardImg = CAKE_IMAGES['nina|Christmas Log 黑朱古力橙慕絲樹頭蛋糕'];
   const penCardImg = CAKE_IMAGES['peninsula|Dark Chocolate Panettone'];
 
-  const [votes, setVotes] = useState<Record<string, number>>({});
-  const [myVotes, setMyVotes] = useState<Set<string>>(() => {
-    try {
-      const raw = localStorage.getItem(VOTE_STORAGE_KEY);
-      return new Set<string>(raw ? (JSON.parse(raw) as string[]) : []);
-    } catch {
-      return new Set<string>();
-    }
-  });
-  const [pendingVotes, setPendingVotes] = useState<Set<string>>(new Set());
-  const [voteError, setVoteError] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    const keys = SHOPS.flatMap((s) => s.cakes.map((_, i) => cakeVoteKey(s.id, i)));
-    (async () => {
-      for (const key of keys) {
-        if (cancelled) return;
-        try {
-          const res = await fetch(`${VOTE_API}/get/${VOTE_NS}/${encodeURIComponent(key)}`);
-          const data = res.ok ? await res.json() : null;
-          if (!cancelled) {
-            setVotes((prev) => ({ ...prev, [key]: typeof data?.value === 'number' ? data.value : (prev[key] ?? 0) }));
-          }
-        } catch {
-          if (!cancelled) setVotes((prev) => ({ ...prev, [key]: prev[key] ?? 0 }));
-        }
-        await new Promise((r) => setTimeout(r, 80));
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const castVote = async (key: string) => {
-    if (myVotes.has(key) || pendingVotes.has(key)) return;
-    setPendingVotes((prev) => new Set(prev).add(key));
-    try {
-      const res = await fetch(`${VOTE_API}/hit/${VOTE_NS}/${encodeURIComponent(key)}`);
-      if (!res.ok) throw new Error('vote failed');
-      const data = await res.json();
-      if (typeof data.value === 'number') setVotes((prev) => ({ ...prev, [key]: data.value }));
-      setMyVotes((prev) => {
-        const next = new Set(prev).add(key);
-        try {
-          localStorage.setItem(VOTE_STORAGE_KEY, JSON.stringify([...next]));
-        } catch {}
-        return next;
-      });
-      setVoteError(false);
-    } catch {
-      setVoteError(true);
-    } finally {
-      setPendingVotes((prev) => {
-        const next = new Set(prev);
-        next.delete(key);
-        return next;
-      });
-    }
-  };
-
   return (
     <div data-safe-area-inset-root style={{ boxSizing: 'border-box', paddingTop: 'var(--safe-area-inset-top)', minHeight: '100vh', background: 'var(--bg)' }} className="overflow-x-clip">
       <header className="mx-auto w-full max-w-[1180px] px-4 pt-5 sm:px-6 sm:pt-8">
         <h1 className="font-serif-tc text-[clamp(2rem,7vw,4.2rem)] font-black leading-[1.02] tracking-tight">2026 香港聖誕蛋糕整理</h1>
         <p className="mt-3 max-w-[760px] text-[15px] leading-relaxed text-[var(--muted)] sm:text-[17px]">12 間 · 價錢 / 口味 / 取貨 / 官方訂購連結 · 圖片以官網為準</p>
-        <p className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 text-[14px] leading-relaxed">本頁只作整理, 不作推介. 價錢及供應以官網當刻為準. 蛋糕圖片於 2026 年 12 月 3 日從各品牌官網擷取, 只供參考; 未能擷取官方圖片嘅款式會顯示「圖片以官網為準」, 一切以官網實物為準. 撳「投票」可參與匿名投票, 票數只供參考, 每部裝置限投一次.</p>
+        <p className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 text-[14px] leading-relaxed">本頁只作整理, 不作推介. 價錢及供應以官網當刻為準. 蛋糕圖片於 2026 年 12 月 3 日從各品牌官網擷取, 只供參考; 未能擷取官方圖片嘅款式會顯示「圖片以官網為準」, 一切以官網實物為準.</p>
         <p className="mt-3 text-[13px] text-[var(--muted)]">一共 12 間 · {totalCakes} 款蛋糕 · 價錢以官網當刻為準</p>
 
         <section aria-label="官方連結" className="mt-5">
@@ -220,7 +152,7 @@ export default function App() {
             <button key={f} onClick={() => setFilter(f)} className={filter === f ? 'shrink-0 rounded-full bg-[var(--green)] px-4 py-2 text-[13px] font-bold text-white' : 'shrink-0 rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-[13px] font-bold'}>{f}</button>
           ))}
         </div>
-        <div className="mx-auto max-w-[1180px] px-4 pb-2 text-[12px] text-[var(--muted)] sm:px-6">而家睇緊：<b className="text-[var(--ink)]">{filter}</b> · {visibleShops.length} 間店 · {visibleShops.reduce((n, s) => n + s.cakes.length, 0)} 款蛋糕{voteError && <span className="ml-2 font-bold text-[var(--red)]">投票暫時未能連線，請再試</span>}</div>
+        <div className="mx-auto max-w-[1180px] px-4 pb-2 text-[12px] text-[var(--muted)] sm:px-6">而家睇緊：<b className="text-[var(--ink)]">{filter}</b> · {visibleShops.length} 間店 · {visibleShops.reduce((n, s) => n + s.cakes.length, 0)} 款蛋糕</div>
       </div>
 
       <main className="mx-auto w-full max-w-[1180px] px-4 pb-10 sm:px-6">
@@ -252,12 +184,8 @@ export default function App() {
               )}
 
               <div className="grid gap-3 border-t border-[var(--line)] bg-[var(--bg)]/60 p-4 sm:grid-cols-2 lg:grid-cols-3 sm:p-5">
-                {shop.cakes.map((cake, idx) => {
+                {shop.cakes.map((cake) => {
                   const img = CAKE_IMAGES[`${shop.id}|${cake.name}`] ?? null;
-                  const vKey = cakeVoteKey(shop.id, idx);
-                  const vCount = votes[vKey] ?? 0;
-                  const voted = myVotes.has(vKey);
-                  const pending = pendingVotes.has(vKey);
                   return (
                     <article key={cake.name} className="flex flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)]">
                       {img ? (
@@ -270,18 +198,7 @@ export default function App() {
                       )}
                       <div className="flex flex-1 flex-col p-3.5">
                         <h3 className="text-[15px] font-black leading-snug [overflow-wrap:anywhere]">{cake.name}</h3>
-                        <div className="mt-1 flex items-center justify-between gap-2">
-                          <p className="text-[14px] font-black">{cake.price}</p>
-                          <button
-                            type="button"
-                            onClick={() => castVote(vKey)}
-                            disabled={voted || pending}
-                            aria-label={`投票 ${cake.name}`}
-                            className={voted ? 'shrink-0 rounded-full bg-[var(--green)] px-3 py-1.5 text-[11px] font-black text-white' : 'shrink-0 rounded-full border border-[var(--line)] bg-[var(--surface2)] px-3 py-1.5 text-[11px] font-black'}
-                          >
-                            {voted ? `已投 · ${vCount} 票` : pending ? '投票中…' : `投票${vCount > 0 ? ` · ${vCount} 票` : ''}`}
-                          </button>
-                        </div>
+                        <p className="mt-1 text-[14px] font-black">{cake.price}</p>
                         {cake.size && <p className="mt-1 text-[12px] font-bold text-[var(--green)]">{cake.size}</p>}
                         <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-[var(--muted)] [overflow-wrap:anywhere]">{cake.desc}</p>
                         <p className="mt-2 flex items-start gap-1.5 text-[12px] leading-relaxed text-[var(--muted)]"><MapPin size={13} className="mt-0.5 shrink-0" />{shop.pickup}</p>
