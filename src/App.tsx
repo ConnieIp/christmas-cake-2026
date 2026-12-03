@@ -132,11 +132,7 @@ export default function App() {
       for (const key of keys) {
         if (cancelled) return;
         try {
-          let res = await fetch(`${VOTE_API}/get/${VOTE_NS}/${encodeURIComponent(key)}`);
-          if (res.status === 429) {
-            await new Promise((r) => setTimeout(r, 2000));
-            res = await fetch(`${VOTE_API}/get/${VOTE_NS}/${encodeURIComponent(key)}`);
-          }
+          const res = await fetch(`${VOTE_API}/get/${VOTE_NS}/${encodeURIComponent(key)}`);
           const data = res.ok ? await res.json() : null;
           if (!cancelled) {
             setVotes((prev) => ({ ...prev, [key]: typeof data?.value === 'number' ? data.value : (prev[key] ?? 0) }));
@@ -144,7 +140,7 @@ export default function App() {
         } catch {
           if (!cancelled) setVotes((prev) => ({ ...prev, [key]: prev[key] ?? 0 }));
         }
-        await new Promise((r) => setTimeout(r, 400));
+        await new Promise((r) => setTimeout(r, 80));
       }
     })();
     return () => {
