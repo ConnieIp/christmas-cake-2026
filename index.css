@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg:#FFF6E9;
+  --surface:#FFFEFA;
+  --surface2:#FFF1D6;
+  --ink:#2B1A12;
+  --muted:#7A6552;
+  --line:#EAD9BE;
+  --red:#B91C2E;
+  --red2:#8F1220;
+  --green:#1E5B3A;
+  --green2:#123F28;
+  --gold:#C08A2E;
+  --gold2:#F3D98B;
+  --safe-area-inset-top:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#221813;
+    --surface:#2E211A;
+    --surface2:#3A2A20;
+    --ink:#FFF3DE;
+    --muted:#D8C4A8;
+    --line:#5A4230;
+    --red:#E85A6A;
+    --red2:#FF8A95;
+    --green:#7BC29A;
+    --green2:#A8D9BE;
+    --gold:#E5B95A;
+    --gold2:#F3D98B;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",ui-sans-serif,system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif}
+.font-serif-tc{font-family:"Noto Serif TC","PingFang HK","Microsoft JhengHei",serif}
+a{color:inherit}
+img{display:block}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{scrollbar-width:none}

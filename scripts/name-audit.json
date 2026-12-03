@@ -1,0 +1,314 @@
+[
+  {
+    "shop": "rosewood",
+    "cake": "大麥焦糖樹幹蛋糕",
+    "official": "Sapin Barley & Caramel Log Cake",
+    "score": 0.98,
+    "source": "shopify-json",
+    "exact": false
+  },
+  {
+    "shop": "rosewood",
+    "cake": "梨子栗子聖誕卷",
+    "official": "Sapin Barley & Caramel Log Cake",
+    "score": 0.32,
+    "source": "shopify-json",
+    "exact": false
+  },
+  {
+    "shop": "rosewood",
+    "cake": "合桃千層酥 Feuille d’Hiver",
+    "official": "Feuille d’Hiver Pecan & Walnut Millefeuille",
+    "score": 0.95,
+    "source": "shopify-json",
+    "exact": false
+  },
+  {
+    "shop": "rosewood",
+    "cake": "茉莉花茶戚風",
+    "official": "Feuille d’Érable Jasmine Tea Chiffon Cake",
+    "score": 0.98,
+    "source": "shopify-json",
+    "exact": false
+  },
+  {
+    "shop": "rosewood",
+    "cake": "抹茶栗子撻",
+    "official": "Feuille de Houx Matcha & Chestnut Tart",
+    "score": 0.98,
+    "source": "shopify-json",
+    "exact": false
+  },
+  {
+    "shop": "rosewood",
+    "cake": "細件版蛋糕",
+    "official": "Sapin Barley & Caramel Log Cake",
+    "score": 0.98,
+    "source": "shopify-json",
+    "exact": false
+  },
+  {
+    "shop": "bakerism",
+    "cake": "黑糖奶茶燉蛋聖誕老人短蛋糕",
+    "official": "黑糖奶茶焦糖布丁聖誕精靈忌廉蛋糕 （聖誕限定款式 1/Dec - 3/Jan)",
+    "score": 1,
+    "source": "dom",
+    "exact": false
+  },
+  {
+    "shop": "bakerism",
+    "cake": "栗子 Tiramisu Box",
+    "official": "栗子提拉米蘇盒子 (聖誕限定供應 7/Dec - 3/Jan)",
+    "score": 1,
+    "source": "dom",
+    "exact": false
+  },
+  {
+    "shop": "bakerism",
+    "cake": "咖啡焙茶聖誕樹",
+    "official": "黑糖奶茶焦糖布丁聖誕精靈忌廉蛋糕 （聖誕限定款式 1/Dec - 3/Jan)",
+    "score": 0.17,
+    "source": "dom",
+    "exact": false
+  },
+  {
+    "shop": "bakerism",
+    "cake": "栗子精靈",
+    "official": "黑糖奶茶焦糖布丁聖誕精靈忌廉蛋糕 （聖誕限定款式 1/Dec - 3/Jan)",
+    "score": 0.33,
+    "source": "dom",
+    "exact": false
+  },
+  {
+    "shop": "cakery",
+    "cake": "Santa Strawberry Cotton Cake",
+    "official": "Santa Strawberry Cotton Cake",
+    "score": 0.98,
+    "source": "shopify-json",
+    "exact": true
+  },
+  {
+    "shop": "cakery",
+    "cake": "Rudolph Earl Grey Mochi Cotton Cake",
+    "official": "Rudolph Earl Grey Mochi Cotton Cake",
+    "score": 0.98,
+    "source": "shopify-json",
+    "exact": true
+  },
+  {
+    "shop": "cakery",
+    "cake": "Black Forest Cotton Log Cake",
+    "official": "Black Forest Cotton Log Cake",
+    "score": 0.98,
+    "source": "shopify-json",
+    "exact": true
+  },
+  {
+    "shop": "cakery",
+    "cake": "Crimson Gold Bauble Pine",
+    "official": "Crimson Gold Bauble Pine",
+    "score": 0.98,
+    "source": "shopify-json",
+    "exact": true
+  },
+  {
+    "shop": "cakery",
+    "cake": "Classic Festive Sheet Cake",
+    "official": "The Classic Festive Sheet Cake",
+    "score": 0.98,
+    "source": "shopify-json",
+    "exact": true
+  },
+  {
+    "shop": "stregis",
+    "cake": "L’Envol Festive Yule Log Cake",
+    "official": null,
+    "score": 0,
+    "source": null,
+    "exact": false
+  },
+  {
+    "shop": "w",
+    "cake": "Yule Log Chocolatea",
+    "official": "Yule log cake Chocolatea",
+    "score": 0.95,
+    "source": "dom",
+    "exact": false
+  },
+  {
+    "shop": "w",
+    "cake": "Yule Log Maru",
+    "official": "Yule log cake Maru",
+    "score": 0.95,
+    "source": "dom",
+    "exact": false
+  },
+  {
+    "shop": "w",
+    "cake": "Tarte Arabica",
+    "official": "Tarte Arabica",
+    "score": 0.98,
+    "source": "dom",
+    "exact": true
+  },
+  {
+    "shop": "w",
+    "cake": "Giant Gingerman",
+    "official": "Giant Gingerman",
+    "score": 0.98,
+    "source": "dom",
+    "exact": true
+  },
+  {
+    "shop": "w",
+    "cake": "Homemade Panettone",
+    "official": "Home-made Panettone",
+    "score": 0.98,
+    "source": "dom",
+    "exact": true
+  },
+  {
+    "shop": "w",
+    "cake": "聖誕曲奇",
+    "official": "Assorted Christmas Cookie",
+    "score": 0.98,
+    "source": "dom",
+    "exact": false
+  },
+  {
+    "shop": "soulgood",
+    "cake": "開心果莓巴斯克焦香芝士聖誕樹",
+    "official": "Pistachio Berry Basque Burnt Cheesecake Christmas Tree",
+    "score": 0.98,
+    "source": "dom",
+    "exact": false
+  },
+  {
+    "shop": "soulgood",
+    "cake": "Pink Berry Strawberry Cream Cake 聖誕樹",
+    "official": "Pink Berry Strawberry Cream Cake Christmas Tree",
+    "score": 0.95,
+    "source": "dom",
+    "exact": false
+  },
+  {
+    "shop": "cheesy",
+    "cake": "Apple Crumble Cheesecake",
+    "official": "Apple Crumble Cheesecake",
+    "score": 0.98,
+    "source": "woo-json",
+    "exact": true
+  },
+  {
+    "shop": "cheesy",
+    "cake": "Black Sesame Cheesecake",
+    "official": "Black Sesame Cheesecake",
+    "score": 0.98,
+    "source": "woo-json",
+    "exact": true
+  },
+  {
+    "shop": "sarasa",
+    "cake": "2026 聖誕大蛋糕系列",
+    "official": "聖誕動物派對曲奇禮盒 Christmas Animal Cookie Gift Box",
+    "score": 0.17,
+    "source": "dom",
+    "exact": false
+  },
+  {
+    "shop": "nina",
+    "cake": "Christmas Log 黑朱古力橙慕絲樹頭蛋糕",
+    "official": "Dark Chocolate Orange Mousse Christmas Log Cake",
+    "score": 1,
+    "source": "product-page-title",
+    "exact": false
+  },
+  {
+    "shop": "nina",
+    "cake": "My Favourite Tree 抹茶紅豆麻糬慕絲蛋糕",
+    "official": "My Favourite Tree Matcha Mochi Mousse Cake",
+    "score": 1,
+    "source": "product-page-title",
+    "exact": false
+  },
+  {
+    "shop": "nina",
+    "cake": "Ruby Noël 玫瑰紅莓慕絲蛋糕",
+    "official": "Santa Rose Raspberry Mousse Cake",
+    "score": 1,
+    "source": "product-page-title",
+    "exact": false
+  },
+  {
+    "shop": "nina",
+    "cake": "Berry Christmas 士多啤梨拿破崙",
+    "official": "Christmas Strawberry Napoleon Cake",
+    "score": 1,
+    "source": "product-page-title",
+    "exact": false
+  },
+  {
+    "shop": "nina",
+    "cake": "Let it Snow 伯爵茶梨慕絲雪人",
+    "official": "Snowman Earl Grey Pear Mousse Cake",
+    "score": 1,
+    "source": "product-page-title",
+    "exact": false
+  },
+  {
+    "shop": "nina",
+    "cake": "Oh Christmas Tree! 抹茶紅豆麻糬撻",
+    "official": "Oh Christmas Tree! Matcha Red Bean Mochi Tart",
+    "score": 1,
+    "source": "product-page-title",
+    "exact": false
+  },
+  {
+    "shop": "fourseasons",
+    "cake": "Classic Chocolate Log Cake",
+    "official": "Classic Chocolate Log Cake 經典朱古力樹頭蛋糕",
+    "score": 0.98,
+    "source": "shopify-json",
+    "exact": true
+  },
+  {
+    "shop": "fourseasons",
+    "cake": "Bûche de Noël 雲呢拿焦糖",
+    "official": "Bûche de Noël (Vanilla & Caramel) from Three Michelin-Starred Caprice 米芝蓮三星 Caprice 聖誕樹幹蛋糕 (焦糖雲呢拿)",
+    "score": 0.95,
+    "source": "shopify-json",
+    "exact": false
+  },
+  {
+    "shop": "fourseasons",
+    "cake": "Bûche de Noël 栗子朱古力血橙 Mont Blanc 款",
+    "official": "Bûche de Noël (Mont Blanc - Chocolate and Blood Orange) 聖誕樹頭蛋糕（栗子朱古力血橙）",
+    "score": 1,
+    "source": "shopify-json",
+    "exact": false
+  },
+  {
+    "shop": "regent",
+    "cake": "The Velvet Grove",
+    "official": "The Velvet Grove",
+    "score": 0.98,
+    "source": "shopify-json",
+    "exact": true
+  },
+  {
+    "shop": "regent",
+    "cake": "The Snowy Grove",
+    "official": "The Snowy Grove",
+    "score": 0.98,
+    "source": "shopify-json",
+    "exact": true
+  },
+  {
+    "shop": "peninsula",
+    "cake": "Dark Chocolate Panettone",
+    "official": "Festive Treats",
+    "score": 0.98,
+    "source": "dom",
+    "exact": false
+  }
+]
